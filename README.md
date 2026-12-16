@@ -1,6 +1,10 @@
 # Mehendi Website · Demo 1
 
-A mobile-first demo for an Indian mehendi studio, with sample designs and prices in Indian rupees. **Mehendi Studio** is a provisional brand. The Next.js project and its Git history live in `demo1_mehendiwebsite/` so `mehendi_websites/` can hold other demos. No backend, database, real authentication, or Vercel deployment is configured.
+A mobile-first demo for an Indian mehendi studio, with sample designs and prices in Indian rupees. **Mehendi Studio** is a provisional brand. The Next.js project and its Git history live in `demo1_mehendiwebsite/` so `mehendi_websites/` can hold other demos. No backend, database, or real authentication is configured.
+
+## Live website
+
+[demo1-mehendiwebsite-ihq1.vercel.app](https://demo1-mehendiwebsite-ihq1.vercel.app/) — deployed by the owner on Vercel. The live homepage redirects to `/samples`, and the **Ask** message includes a working public URL for the catalog photo.
 
 ## Pages and behaviour
 
