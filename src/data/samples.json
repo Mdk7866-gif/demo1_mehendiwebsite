@@ -71,16 +71,5 @@
   {"id":"bridal-mehendi-14","category":"bridal","sequence":14,"price":1200,"image":"/images/portfolio/bridal-mehendi-14.webp","width":427,"height":760},
   {"id":"bridal-mehendi-15","category":"bridal","sequence":15,"price":3500,"image":"/images/portfolio/bridal-mehendi-15.webp","width":531,"height":760},
   {"id":"guest-mehendi-36","category":"guest","sequence":36,"price":550,"image":"/images/portfolio/guest-mehendi-36.webp","width":600,"height":665},
-  {"id":"bridal-mehendi-16","category":"bridal","sequence":16,"price":3000,"image":"/images/portfolio/bridal-mehendi-16.webp","width":572,"height":760},
-  {"id":"everyday-mehendi-01","category":"everyday","sequence":1,"price":78,"image":"/images/portfolio/everyday-mehendi-01.webp","width":430,"height":760},
-  {"id":"everyday-mehendi-02","category":"everyday","sequence":2,"price":987,"image":"/images/portfolio/everyday-mehendi-02.webp","width":427,"height":760},
-  {"id":"everyday-mehendi-03","category":"everyday","sequence":3,"price":56,"image":"/images/portfolio/everyday-mehendi-03.webp","width":427,"height":760},
-  {"id":"everyday-mehendi-04","category":"everyday","sequence":4,"price":878,"image":"/images/portfolio/everyday-mehendi-04.webp","width":536,"height":656},
-  {"id":"everyday-mehendi-05","category":"everyday","sequence":5,"price":145,"image":"/images/portfolio/everyday-mehendi-05.webp","width":531,"height":760},
-  {"id":"everyday-mehendi-06","category":"everyday","sequence":6,"price":23,"image":"/images/portfolio/everyday-mehendi-06.webp","width":660,"height":371},
-  {"id":"everyday-mehendi-07","category":"everyday","sequence":7,"price":987,"image":"/images/portfolio/everyday-mehendi-07.webp","width":551,"height":980},
-  {"id":"everyday-mehendi-08","category":"everyday","sequence":8,"price":98,"image":"/images/portfolio/everyday-mehendi-08.webp","width":430,"height":760},
-  {"id":"everyday-mehendi-09","category":"everyday","sequence":9,"price":789,"image":"/images/portfolio/everyday-mehendi-09.webp","width":400,"height":760},
-  {"id":"everyday-mehendi-10","category":"everyday","sequence":10,"price":975,"image":"/images/portfolio/everyday-mehendi-10.webp","width":363,"height":356},
-  {"id":"everyday-mehendi-11","category":"everyday","sequence":11,"price":9887,"image":"/images/portfolio/everyday-mehendi-11.webp","width":568,"height":760}
+  {"id":"bridal-mehendi-16","category":"bridal","sequence":16,"price":3000,"image":"/images/portfolio/bridal-mehendi-16.webp","width":572,"height":760}
 ]

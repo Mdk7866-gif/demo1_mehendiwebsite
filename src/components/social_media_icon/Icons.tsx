@@ -12,7 +12,7 @@ export function PhoneIcon(props: Props) {
 }
 
 export function InstagramIcon(props: Props) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="#C13584" strokeWidth="1.8" aria-hidden="true" {...props}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C13584" stroke="none"/></svg>;
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" {...props}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>;
 }
 
 export function FacebookIcon(props: Props) {

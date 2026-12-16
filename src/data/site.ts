@@ -12,11 +12,7 @@ export const site = {
     ],
     email: "mahi.mehendi@gmail.com",
     address: ["A/4 Al-Aksha Duplex", "Kajuri Road, Chandola Lake", "Ahmedabad"],
-    social: {
-      Instagram: { href: "https://www.instagram.com/mehendi_by_mahii_2/", placeholder: false },
-      Facebook: { href: "https://www.facebook.com/", placeholder: true },
-      LinkedIn: { href: "https://www.linkedin.com/", placeholder: true },
-    },
+    instagram: { href: "https://www.instagram.com/mehendi_by_mahii_2/", handle: "@mehendi_by_mahii_2" },
   },
 };
 

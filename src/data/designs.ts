@@ -4,7 +4,6 @@ export const categories = {
   guest: "Wedding guest",
   "baby-shower": "Baby shower",
   "karwa-chauth": "Karwa Chauth",
-  everyday: "Simple designs",
 } as const;
 
 export type Category = keyof typeof categories;
