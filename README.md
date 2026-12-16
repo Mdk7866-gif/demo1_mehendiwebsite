@@ -1,12 +1,19 @@
-# Mehendi Website
+# Mehendi Website · Demo 1
 
-A frontend-first website for a mehendi business. This task initializes the project only: `/` is the minimal Next.js starter page. Business details, branding, design, pages, and contact features are pending the next brief. No backend or Vercel deployment is configured. The initial scaffold passes ESLint and the production build; `/` is statically prerendered.
+A mobile-first demo for an Indian mehendi studio, with sample designs and prices in Indian rupees. **Mehendi Studio** is a provisional brand. The Next.js project and its Git history live in `demo1_mehendiwebsite/` so `mehendi_websites/` can hold other demos. No backend, database, real authentication, or Vercel deployment is configured.
+
+## Pages and behaviour
+
+- `/` redirects to `/samples`, the landing page. Browse 84 designs using occasion filters or **Show more designs**. Tap a design for its full photo, sample price, and a design-specific WhatsApp link.
+- `/services` covers bridal, engagement and guests, festive and family occasions, and simple mehendi. `/about` introduces the demo studio. The shared navbar exposes Samples, Services, About, and Admin, with a keyboard-friendly mobile menu.
+- `/admin` uses dummy password **`1234`**. Add a design with a photo, name, occasion and price, or edit and delete designs. Changes appear in Samples during in-app navigation in the same tab. Photos are resized and encoded as WebP in the browser and never uploaded. A refresh or new tab resets the catalog and locks Admin. Do not use this mechanism for real authentication or persistence.
+- WhatsApp and call buttons appear across the site. `src/data/site.ts` holds their destinations and the footer's placeholder social/map links. Replace placeholder business details before any client launch.
 
 This root `README.md` is the single project context and handoff. Read it before making changes and update it at the end of every website task with the current requirements, decisions, and outcome. Preserve useful details, keep it concise, and let the latest explicit instruction supersede outdated notes.
 
 ## Local development
 
-Bootstrapped in the existing `~/projects/demo_websites/mehendi_websites/` folder with the [official Next.js setup](https://nextjs.org/docs/app/getting-started/installation) using `create-next-app`. Use Node.js 22.13+ (Node 22 LTS recommended) and npm.
+Run these commands from `~/projects/demo_websites/mehendi_websites/demo1_mehendiwebsite/` or the root of a fresh clone. Bootstrapped with the [official Next.js setup](https://nextjs.org/docs/app/getting-started/installation). Use Node.js 22.13+ (Node 22 LTS recommended) and npm.
 
 ```bash
 npm ci
@@ -17,9 +24,10 @@ npm start     # serve the production build
 ```
 
 - Stack: Next.js App Router, TypeScript, Tailwind CSS, Turbopack, and `@/*` imports from `src/`. ESLint stays on 9.x because several plugins in the Next.js config do not yet declare ESLint 10 support.
-- `src/app/`: routes and route-level code. The root page, layout, and global styles are in `page.tsx`, `layout.tsx`, and `globals.css`.
-- `src/components/`: reusable UI when needed. Use `src/components/social_media_icon/` for reusable inline social icons.
-- `public/`: add static assets in purpose-specific subfolders such as `public/images/portfolio/` when needed.
+- `src/app/`: routes, shared layout, and styles. Public pages are statically prerendered.
+- `src/components/`: shared UI, gallery, admin, and in-memory demo state. Social SVGs live in `src/components/social_media_icon/`.
+- `src/data/samples.json`: original catalog with local paths, sizes, and sample prices. `src/data/designs.ts` defines the categories and price formatting.
+- `public/images/portfolio/`: 84 local WebP images. Photos and listed prices came from the [Mahi Mehendi gallery](https://mahi-mehendi.vercel.app/gallery) for this demo only; no branding, layout, or contact details were copied. Confirm image usage rights before using the photos beyond this demo or replace them with approved assets. Optimized from 14.79 MB to 4.76 MB total (67.8% smaller; 14 of 84 reached 75%). Further downsizing was avoided to retain fine henna detail.
 - Keep the setup lightweight for the owner's 2023 ASUS TUF laptop (Windows 11, 16 GB RAM, 4 GB VRAM, 512 GB SSD). Work in the supplied folder, not a second copy. The owner uses WSL, WezTerm, Herd, and Pi and is transitioning to Codex. Other projects may be under `~/projects/client_projects/` or `/mnt/c/Users/ASUS/OneDrive/Desktop/`.
 
 ## Standing website requirements
@@ -40,7 +48,8 @@ npm start     # serve the production build
 
 ## GitHub and deployment
 
-- Repository: [Mdk7866-gif/mehendi-website](https://github.com/Mdk7866-gif/mehendi-website) (public, `main`).
+- Repository: [Mdk7866-gif/demo1_mehendiwebsite](https://github.com/Mdk7866-gif/demo1_mehendiwebsite) (public, `main`). Renamed the original repository without replacing its history.
+- Initial demo verified with ESLint, the production build, and a Chromium smoke test covering the landing redirect, mobile navigation, gallery filters and previews, admin CRUD, refresh reset, and layouts from 320 to 1440 px.
 - New GitHub repositories require an explicit request and are public unless requested otherwise. Check the exact name under the intended owner; if taken, ask for another rather than choosing a variation. If no remote is connected or authorized, finish locally and report that a repository connection is needed.
 - For each completed task on a connected project, update this README, inspect Git status and changes, stage only task files, then commit and push. Report the README, commit, and push outcomes. Never commit secrets, secret environment files, dependencies, or build output. Leave any no-mistakes setup untouched unless explicitly authorized for the current task.
 - Deploy or connect to Vercel only when asked. Verify automatic production deployment from the GitHub production branch and previews for other branches when available. Document required environment variable names, never values. After a successful production deployment, add a clickable **Live website** link near the top and label preview links separately.
