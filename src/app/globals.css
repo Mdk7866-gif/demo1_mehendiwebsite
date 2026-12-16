@@ -9,6 +9,7 @@
   --accent: #8e382b;
   --accent-dark: #6f291f;
   --line: #e7d7cb;
+  --instagram-gradient: radial-gradient(circle at 10% 100%, #c06216 0%, #bf265d 42%, #993caa 72%, #5351bd 100%);
   --serif: Georgia, "Times New Roman", serif;
   --edge: clamp(1rem, 4.2vw, 3.75rem);
 }
@@ -19,7 +20,7 @@ main:focus { outline: none; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; }
 :where(a,button,input,select):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-html { scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
+html { scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px)); scroll-padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px)); }
 html:has(dialog[open]) { overflow: hidden; }
 h1, h2 { font-family: var(--serif); line-height: 1.09; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.75rem, 6vw, 5.25rem); }
@@ -95,9 +96,9 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 .service-card h2 { margin: .38rem 0 .5rem; font-size: clamp(1.55rem, 3vw, 2.2rem); }
 .service-card > p:last-child, .about-copy > p:not(.eyebrow) { color: var(--muted); }
 .about-card { display: grid; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; }
-.about-art { display: grid; place-items: center; min-height: 11rem; padding: 1rem; background: #f2dfcf; color: #a5614d; }
-.about-art svg { width: clamp(7rem, 15vw, 12rem); height: auto; }
-.about-copy { padding: clamp(1.2rem, 4vw, 2.75rem); }
+.about-portrait { align-self: center; }
+.about-portrait .design-image { aspect-ratio: 880 / 1100; }
+.about-copy { align-self: center; padding: clamp(1.2rem, 4vw, 2.75rem); }
 .about-copy h2 { margin: .4rem 0 .75rem; }
 .about-copy > p + p { margin-top: .65rem; }
 .about-copy .button { margin-top: 1rem; }
@@ -170,7 +171,7 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 .footer-brand { grid-column: 1 / -1; display: grid; justify-items: start; gap: .6rem; }
 .instagram-link { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border: 1px solid #d89bbc; border-radius: .65rem; background: linear-gradient(120deg, #fff4ee, #fff1f8 65%, #f7eeff); color: #802050; line-height: 1.25; }
 .instagram-link:hover { background: #f9e0ed; border-color: #a94277; }
-.instagram-link svg { width: 2rem; height: 2rem; flex: none; padding: .2rem; border-radius: .55rem; background: radial-gradient(circle at 10% 100%, #c06216 0%, #bf265d 42%, #993caa 72%, #5351bd 100%); color: white; }
+.instagram-link svg { width: 2rem; height: 2rem; flex: none; padding: .2rem; border-radius: .55rem; background: var(--instagram-gradient); color: white; }
 .instagram-link strong, .instagram-link small { display: block; }
 .instagram-link strong { font-size: .9rem; }
 .instagram-link small { margin-top: .16rem; font-size: .76rem; }
@@ -182,12 +183,16 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 .footer-contact > a:hover, .footer-location .map-link { text-decoration: underline; text-underline-offset: .16em; }
 .map-link { display: inline-flex; align-items: center; gap: .24rem; }
 .map-link svg { width: 1rem; height: 1rem; flex: none; }
-.footer-bottom { margin-top: .65rem; border-top: 1px solid #deccbd; padding: .5rem 0 calc(.55rem + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .75rem; }
-.floating-contact { position: fixed; z-index: 3; bottom: max(.65rem, env(safe-area-inset-bottom, 0px)); right: max(.65rem, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.footer-bottom { margin-top: .65rem; border-top: 1px solid #deccbd; padding: .55rem clamp(3rem, 8vw, 4rem) calc(.9rem + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .75rem; text-align: center; }
+.floating-contact { --contact-bottom: max(.65rem, env(safe-area-inset-bottom, 0px)); --contact-side: .65rem; }
+.floating-contact-stack, .floating-instagram { position: fixed; z-index: 3; bottom: var(--contact-bottom); }
+.floating-contact-stack { right: max(var(--contact-side), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: .4rem; }
 .floating-contact a { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 2px solid #fffaf4; border-radius: 50%; color: white; box-shadow: 0 .2rem .7rem #32211e40; }
 .floating-contact a:hover { filter: brightness(.9); }
-.floating-phone { background: var(--accent); }
-.floating-phone svg { width: 1.2rem; height: 1.2rem; }
+.floating-contact .floating-instagram { left: max(var(--contact-side), env(safe-area-inset-left, 0px)); border-radius: .85rem; background: var(--instagram-gradient); }
+.floating-instagram svg { width: 1.85rem; height: 1.85rem; }
+.floating-phone { background: #16813e; }
+.floating-phone svg { width: 1.42rem; height: 1.42rem; }
 .floating-contact .floating-whatsapp { width: 3.15rem; height: 3.15rem; background: #087b47; }
 .floating-whatsapp svg { width: 1.65rem; height: 1.65rem; }
 
@@ -206,5 +211,5 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 @media (min-width: 56rem) {
   .sample-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .admin-grid { grid-template-columns: minmax(16rem, .73fr) minmax(0, 1.4fr); }
-  .floating-contact { right: max(.6rem, env(safe-area-inset-right, 0px)); bottom: max(1.1rem, env(safe-area-inset-bottom, 0px)); }
+  .floating-contact { --contact-side: .85rem; --contact-bottom: max(1.1rem, env(safe-area-inset-bottom, 0px)); }
 }

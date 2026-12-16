@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FloralMark } from "@/components/Brand";
+import DesignImage from "@/components/DesignImage";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -8,7 +8,9 @@ export default function AboutPage() {
   return <div className="shell info-page about-page">
     <header className="info-intro"><p className="eyebrow">About Mahi Mehendi</p><h1>Meet the founder</h1><p>From bridal mehendi to teaching the next generation of artists, Mahenoor makes room for both tradition and personal style.</p></header>
     <section className="about-card" aria-labelledby="founder-name">
-      <div className="about-art" aria-hidden="true"><FloralMark /></div>
+      <div className="about-portrait">
+        <DesignImage src="/images/about/mahenoor-shaikh-founder-portrait.webp" alt="Mahenoor Shaikh holding a bouquet, with mehendi on her hands" width={880} height={1100} eager />
+      </div>
       <div className="about-copy">
         <p className="eyebrow">Founder &amp; certified mehendi artist</p>
         <h2 id="founder-name">Mahenoor Shaikh</h2>
