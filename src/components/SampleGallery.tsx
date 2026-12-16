@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { categories, categoryKeys, designName, rupees, type Category, type Design } from "@/data/designs";
+import { categories, categoryKeys, rupees, type Category, type Design } from "@/data/designs";
 import { whatsappUrl } from "@/data/site";
 import { useDemoCatalog } from "./DemoCatalogProvider";
 import DesignImage from "./DesignImage";
@@ -25,19 +25,19 @@ export default function SampleGallery({ initial }: { initial: Design[] }) {
 
   return (
     <section className="gallery-section shell" id="designs" aria-labelledby="gallery-title">
-      <div className="section-heading">
-        <div><p className="eyebrow">The design collection</p><h2 id="gallery-title">Find your mehendi style</h2></div>
-        <p>Pick an occasion, then tap any design to see it up close.</p>
-      </div>
+      <header className="gallery-heading">
+        <h1 id="gallery-title">Mehendi samples</h1>
+        <p>Filter by occasion or tap a photo for a closer look.</p>
+      </header>
       <div className="filters" role="group" aria-label="Filter designs by occasion">
         {(["all", ...categoryKeys] as const).map((key) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => { setFilter(key); setLimit(pageSize); }}>{key === "all" ? "All designs" : categories[key]}</button>)}
       </div>
       <p className="result-count" role="status">Showing {Math.min(limit, filtered.length)} of {filtered.length} {filtered.length === 1 ? "design" : "designs"}</p>
       {filtered.length === 0 ? <div className="empty-state">No designs in this category yet.</div> : <ul className="sample-grid">
-        {filtered.slice(0, limit).map((design) => <li key={design.id}>
+        {filtered.slice(0, limit).map((design, index) => <li key={design.id}>
           <button type="button" className="sample-card" onClick={() => openDesign(design)} ref={(element) => { if (element) cards.current.set(design.id, element); else cards.current.delete(design.id); }}>
-            <DesignImage key={design.image} src={design.image} width={design.width} height={design.height} alt="" />
-            <span className="sample-caption"><span>{designName(design)}</span><strong>{rupees.format(design.price)}</strong></span>
+            <DesignImage key={design.image} src={design.image} width={design.width} height={design.height} alt="" eager={index < 2} />
+            <span className="sample-caption"><span className="sr-only">Preview sample {index + 1}: </span><span>{categories[design.category]}</span><strong>{rupees.format(design.price)}</strong></span>
           </button>
         </li>)}
       </ul>}
@@ -50,9 +50,9 @@ export default function SampleGallery({ initial }: { initial: Design[] }) {
         <div className="dialog-body">
           <button type="button" className="dialog-close" aria-label="Close design preview" onClick={() => dialog.current?.close()}>×</button>
           {selected && <>
-            <DesignImage key={selected.image} src={selected.image} width={selected.width} height={selected.height} alt={`${designName(selected)} mehendi design`} eager contain />
-            <div className="dialog-caption"><div><p className="eyebrow">{categories[selected.category]}</p><h2 id="design-dialog-title">{designName(selected)}</h2><p className="dialog-price">{rupees.format(selected.price)}</p></div>
-              <a className="button button-primary" href={whatsappUrl(`Hi! I’d like to enquire about ${designName(selected)} (${rupees.format(selected.price)}) mehendi.`)} target="_blank" rel="noopener noreferrer">Ask about this design</a>
+            <DesignImage key={selected.image} src={selected.image} width={selected.width} height={selected.height} alt={`Mehendi sample: ${categories[selected.category]}`} eager contain />
+            <div className="dialog-caption"><div><h2 id="design-dialog-title">{categories[selected.category]}</h2><p className="dialog-price">{rupees.format(selected.price)}</p></div>
+              <a className="button button-primary" href={whatsappUrl(`Hi! I’d like to ask about this mehendi sample: ${categories[selected.category]} (${rupees.format(selected.price)}), reference ${selected.id}.`)} target="_blank" rel="noopener noreferrer">Ask about this design</a>
             </div>
           </>}
         </div>

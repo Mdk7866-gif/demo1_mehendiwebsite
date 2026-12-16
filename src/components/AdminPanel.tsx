@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { categories, categoryKeys, designName, rupees, type Category, type Design } from "@/data/designs";
+import { categories, categoryKeys, rupees, type Category, type Design } from "@/data/designs";
 import { useDemoCatalog } from "./DemoCatalogProvider";
 import DesignImage from "./DesignImage";
 
@@ -38,12 +38,11 @@ function DesignForm({ editing, onCancel, onSave }: { editing: Design | null; onC
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
-    const title = String(form.get("title") ?? "").trim();
     const category = String(form.get("category")) as Category;
     const price = Number(form.get("price"));
     const file = form.get("photo");
-    if (!title || !categoryKeys.includes(category) || !Number.isSafeInteger(price) || price < 1 || price > 1000000) {
-      setError("Enter a name, select an occasion and provide a whole rupee price from ₹1 to ₹10,00,000.");
+    if (!categoryKeys.includes(category) || !Number.isSafeInteger(price) || price < 1 || price > 1000000) {
+      setError("Select an occasion and enter a whole rupee price from ₹1 to ₹10,00,000.");
       return;
     }
     setError("");
@@ -52,7 +51,7 @@ function DesignForm({ editing, onCancel, onSave }: { editing: Design | null; onC
       const media = file instanceof File && file.size > 0 ? await preparePhoto(file) : editing;
       if (!media) throw new Error("Choose a photo to add this design.");
       const id = editing?.id ?? `demo-${Array.from(crypto.getRandomValues(new Uint32Array(3)), (part) => part.toString(16)).join("-")}`;
-      onSave({ id, category, title, price, image: media.image, width: media.width, height: media.height });
+      onSave({ id, category, price, image: media.image, width: media.width, height: media.height });
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not save the design.");
     } finally {
@@ -63,7 +62,6 @@ function DesignForm({ editing, onCancel, onSave }: { editing: Design | null; onC
   return <form className="admin-form" onSubmit={save}>
     <h2>{editing ? "Edit design" : "Add a design"}</h2>
     <fieldset disabled={busy}>
-      <label>Design name<input id="design-name" name="title" required maxLength={70} defaultValue={editing ? designName(editing) : ""} placeholder="e.g. Floral bridal mehendi" /></label>
       <label>Occasion<select name="category" defaultValue={editing?.category ?? "bridal"}>{categoryKeys.map((key) => <option key={key} value={key}>{categories[key]}</option>)}</select></label>
       <label>Price (₹)<input name="price" type="number" inputMode="numeric" required min={1} max={1000000} step={1} defaultValue={editing?.price} placeholder="e.g. 500" /></label>
       <label>{editing ? "Replace photo (optional)" : "Mehendi photo"}<input name="photo" type="file" accept={formats.join(",")} required={!editing} aria-describedby="photo-help" /></label>
@@ -91,29 +89,29 @@ export default function AdminPanel({ initial }: { initial: Design[] }) {
     }
     setAuthError("");
     setUnlocked(true);
-    requestAnimationFrame(() => formArea.current?.querySelector("input")?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => formArea.current?.querySelector("select")?.focus({ preventScroll: true }));
   }
 
   function edit(design: Design) {
     setEditing(design);
     setNotice("");
-    requestAnimationFrame(() => formArea.current?.querySelector("input")?.focus());
+    requestAnimationFrame(() => formArea.current?.querySelector("select")?.focus());
   }
 
   function save(design: Design) {
     updateDesigns((current) => editing ? current.map((item) => item.id === design.id ? design : item) : [design, ...current]);
-    setNotice(`${designName(design)} ${editing ? "updated" : "added"}.`);
+    setNotice(editing ? "Design updated." : "Design added.");
     setEditing(null);
     setSearch("");
     setFormVersion((version) => version + 1);
-    requestAnimationFrame(() => formArea.current?.querySelector("input")?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => formArea.current?.querySelector("select")?.focus({ preventScroll: true }));
   }
 
   function remove(design: Design) {
-    if (!window.confirm(`Delete ${designName(design)} from this demo?`)) return;
+    if (!window.confirm(`Delete this ${categories[design.category].toLowerCase()} sample (${rupees.format(design.price)}) from the demo?`)) return;
     updateDesigns((current) => current.filter((item) => item.id !== design.id));
     if (editing?.id === design.id) setEditing(null);
-    setNotice(`${designName(design)} deleted.`);
+    setNotice("Design deleted.");
   }
 
   if (!unlocked) return <div className="shell admin-locked">
@@ -128,7 +126,7 @@ export default function AdminPanel({ initial }: { initial: Design[] }) {
   </div>;
 
   const query = search.trim().toLowerCase();
-  const matching = designs.filter((design) => `${designName(design)} ${categories[design.category]}`.toLowerCase().includes(query));
+  const matching = designs.filter((design) => `${categories[design.category]} ${design.price} ${rupees.format(design.price)} ${design.id}`.toLowerCase().includes(query));
 
   return <div className="shell admin-page">
     <div className="admin-heading"><div><p className="eyebrow">Demo workspace</p><h1>Studio admin</h1><p>Changes appear on Samples in this tab and reset when you refresh.</p></div><button type="button" className="button button-outline" onClick={() => { setUnlocked(false); setEditing(null); setSearch(""); setNotice(""); }}>Lock admin</button></div>
@@ -139,11 +137,16 @@ export default function AdminPanel({ initial }: { initial: Design[] }) {
         <div className="inventory-header"><div><h2 id="inventory-heading">Gallery designs</h2><Link href="/samples" className="text-link">View Samples ↗</Link></div><label className="inventory-search">Search designs<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label></div>
         <p className="result-count" role="status">{matching.length} {matching.length === 1 ? "design" : "designs"}</p>
         {matching.length === 0 ? <p className="empty-state">No designs found.</p> : <ul className="inventory-list">
-          {matching.map((design) => <li key={design.id}>
-            <DesignImage key={design.image} src={design.image} width={design.width} height={design.height} alt="" />
-            <div className="inventory-info"><strong>{designName(design)}</strong><span>{rupees.format(design.price)}</span></div>
-            <div className="inventory-actions"><button type="button" aria-label={`Edit ${designName(design)}`} onClick={() => edit(design)}>Edit</button><button type="button" aria-label={`Delete ${designName(design)}`} onClick={() => remove(design)}>Delete</button></div>
-          </li>)}
+          {matching.map((design, index) => {
+            const occasion = categories[design.category];
+            const price = rupees.format(design.price);
+            const description = `sample ${index + 1}: ${occasion}, ${price}`;
+            return <li key={design.id}>
+              <DesignImage key={design.image} src={design.image} width={design.width} height={design.height} alt="" />
+              <div className="inventory-info"><strong>{occasion}</strong><span>{price}</span></div>
+              <div className="inventory-actions"><button type="button" aria-label={`Edit ${description}`} onClick={() => edit(design)}>Edit</button><button type="button" aria-label={`Delete ${description}`} onClick={() => remove(design)}>Delete</button></div>
+            </li>;
+          })}
         </ul>}
       </section>
     </div>
