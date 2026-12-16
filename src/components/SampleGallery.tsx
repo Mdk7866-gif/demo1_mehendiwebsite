@@ -1,30 +1,22 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { categories, categoryKeys, rupees, type Category, type Design } from "@/data/designs";
-import { whatsappUrl } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 import { useDemoCatalog } from "./DemoCatalogProvider";
 import DesignImage from "./DesignImage";
 import { WhatsAppIcon } from "./social_media_icon/Icons";
 
 const pageSize = 12;
-const subscribeToOrigin = () => () => {};
-const noOrigin = () => "";
 
-function browserOrigin() {
-  const { hostname, origin } = window.location;
-  return hostname === "localhost" || hostname.startsWith("127.") || hostname === "[::1]" ? "" : origin;
-}
-
-function askUrl(design: Design, origin: string) {
+function askUrl(design: Design) {
   const details = `${categories[design.category]} (${rupees.format(design.price)})`;
-  const photo = origin && design.image.startsWith("/images/portfolio/") ? new URL(design.image, origin).href : null;
+  const photo = design.image.startsWith("/images/portfolio/") ? new URL(design.image, site.publicUrl).href : null;
   return whatsappUrl(`Hi! I’d like to ask about this mehendi sample: ${details}.\nReference: ${design.id}${photo ? `\nSample photo: ${photo}` : ""}`);
 }
 
 export default function SampleGallery({ initial }: { initial: Design[] }) {
   const { designs } = useDemoCatalog(initial);
-  const origin = useSyncExternalStore(subscribeToOrigin, browserOrigin, noOrigin);
   const [filter, setFilter] = useState<Category | "all">("all");
   const [limit, setLimit] = useState(pageSize);
   const [selected, setSelected] = useState<Design | null>(null);
@@ -60,7 +52,7 @@ export default function SampleGallery({ initial }: { initial: Design[] }) {
               <span>{occasion}</span><strong>{price}</strong>
             </div>
             <div className="sample-actions">
-              <a className="sample-ask" href={askUrl(design, origin)} aria-label={`Ask on WhatsApp about sample ${index + 1}: ${occasion}, ${price}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask</a>
+              <a className="sample-ask" href={askUrl(design)} aria-label={`Ask on WhatsApp about sample ${index + 1}: ${occasion}, ${price}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask</a>
             </div>
           </li>;
         })}
@@ -76,7 +68,7 @@ export default function SampleGallery({ initial }: { initial: Design[] }) {
           {selected && <>
             <DesignImage key={selected.image} src={selected.image} width={selected.width} height={selected.height} alt={`Mehendi sample: ${categories[selected.category]}`} eager contain />
             <div className="dialog-caption"><div><h2 id="design-dialog-title">{categories[selected.category]}</h2><p className="dialog-price">{rupees.format(selected.price)}</p></div>
-              <a className="sample-ask" href={askUrl(selected, origin)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask on WhatsApp</a>
+              <a className="sample-ask" href={askUrl(selected)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask on WhatsApp</a>
             </div>
           </>}
         </div>

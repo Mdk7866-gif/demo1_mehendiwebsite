@@ -1,5 +1,6 @@
 export const site = {
   name: "Mehendi Studio",
+  publicUrl: "https://demo1-mehendiwebsite-ihq1.vercel.app/",
   phone: "+918511274216",
   whatsappMessage: "Hi! I’d like to enquire about mehendi for an upcoming occasion.",
   // Public Mahi Mehendi details used as footer-only demo content. Replace before launch.
