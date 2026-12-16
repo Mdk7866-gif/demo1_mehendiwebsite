@@ -53,7 +53,7 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 .gallery-heading h1 { font-size: clamp(1.95rem, 4.5vw, 3.4rem); }
 .gallery-heading p { margin-top: .25rem; color: var(--muted); font-size: clamp(.88rem, 2.3vw, 1rem); }
 .filters { display: flex; flex-wrap: wrap; gap: .35rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
-.filters button { min-height: 2.75rem; padding: .35rem .8rem; border: 1px solid #ddc5b6; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 650; font-size: .82rem; }
+.filters button { min-height: 2.5rem; padding: .3rem .65rem; border: 1px solid #ddc5b6; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 650; font-size: .79rem; }
 .filters button:hover { border-color: var(--accent); }
 .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
 .result-count { margin: .8rem 0; font-size: .85rem; color: var(--muted); }
@@ -197,6 +197,7 @@ h2 { font-size: clamp(1.65rem, 3.4vw, 3.1rem); }
 .floating-whatsapp svg { width: 1.65rem; height: 1.65rem; }
 
 @media (min-width: 40rem) {
+  .filters button { min-height: 2.75rem; padding: .35rem .8rem; font-size: .82rem; }
   .menu-toggle { display: none; }
   .primary-nav, .primary-nav.is-open { display: flex; position: static; gap: .35rem; max-height: none; overflow: visible; padding: 0; border: 0; box-shadow: none; }
   .sample-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
